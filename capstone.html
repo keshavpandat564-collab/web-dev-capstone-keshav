@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite - Campus Canteen &amp; UPI Ordering</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f5;
+            color: #222;
+        }
+
+        /* Navbar using Flexbox */
+        header {
+            background-color: #1b4332;
+            color: white;
+            padding: 15px 25px;
+        }
+
+        .navbar {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #e9f5db;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .hero h2 {
+            color: #1b4332;
+            margin-bottom: 8px;
+        }
+
+        /* Search & Category Filter */
+        .controls {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        #search-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            font-size: 15px;
+            border: 1px solid #bbb;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .filter-btns button {
+            padding: 8px 16px;
+            margin: 4px;
+            border: none;
+            background-color: #1b4332;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .filter-btns button:hover {
+            background-color: #2d6a4f;
+        }
+
+        /* Menu Grid using CSS Grid */
+        .menu-section, .cart-section {
+            max-width: 1000px;
+            margin: 25px auto;
+            padding: 0 20px;
+        }
+
+        .menu-section h2, .cart-section h2 {
+            margin-bottom: 15px;
+            color: #1b4332;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .food-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .emoji {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .food-card h3 {
+            margin-bottom: 5px;
+        }
+
+        .cat-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .add-btn {
+            padding: 8px 15px;
+            background-color: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background-color: #1b4332;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .qty-btn {
+            padding: 4px 10px;
+            margin: 0 4px;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            padding: 4px 10px;
+            background-color: #c62828;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+
+        .coupon-box, .payment-box {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        #coupon-input, #payment-mode {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .coupon-box button {
+            padding: 8px 14px;
+            background-color: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #coupon-msg {
+            font-size: 14px;
+            color: #2d6a4f;
+            margin-top: 6px;
+        }
+
+        .cart-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-btn {
+            padding: 10px 20px;
+            background-color: #1b4332;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        footer {
+            background-color: #222;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            .navbar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-row, .cart-footer, .coupon-box, .payment-box {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <h1>QuickBite</h1>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#cart">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>Campus Canteen &amp; Quick UPI Ordering</h2>
+            <p>Order fresh canteen food, apply student coupon KRMU10, and pay easily via UPI.</p>
+        </section>
+
+        <section id="menu" class="controls">
+            <input type="text" id="search-box" placeholder="Search dishes..." onkeyup="filterMenu()">
+            <div class="filter-btns">
+                <button onclick="setCategory('All')">All</button>
+                <button onclick="setCategory('Veg')">Veg</button>
+                <button onclick="setCategory('Fast Food')">Fast Food</button>
+                <button onclick="setCategory('Beverages')">Beverages</button>
+            </div>
+        </section>
+
+        <section class="menu-section">
+            <h2>Our Menu</h2>
+            <div class="menu-grid">
+                <article class="food-card" data-category="Veg" data-name="aloo paratha">
+                    <div class="emoji">&#129747;</div>
+                    <h3>Aloo Paratha</h3>
+                    <p class="cat-label">Veg</p>
+                    <p class="price">&#8377;60</p>
+                    <button class="add-btn" onclick="addToCart('Aloo Paratha', 60)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Veg" data-name="chole kulche">
+                    <div class="emoji">&#127835;</div>
+                    <h3>Chole Kulche</h3>
+                    <p class="cat-label">Veg</p>
+                    <p class="price">&#8377;80</p>
+                    <button class="add-btn" onclick="addToCart('Chole Kulche', 80)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Fast Food" data-name="masala maggi">
+                    <div class="emoji">&#127836;</div>
+                    <h3>Masala Maggi</h3>
+                    <p class="cat-label">Fast Food</p>
+                    <p class="price">&#8377;50</p>
+                    <button class="add-btn" onclick="addToCart('Masala Maggi', 50)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Fast Food" data-name="samosa plate">
+                    <div class="emoji">&#129375;</div>
+                    <h3>Samosa Plate</h3>
+                    <p class="cat-label">Fast Food</p>
+                    <p class="price">&#8377;30</p>
+                    <button class="add-btn" onclick="addToCart('Samosa Plate', 30)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Fast Food" data-name="paneer patty">
+                    <div class="emoji">&#129360;</div>
+                    <h3>Paneer Patty</h3>
+                    <p class="cat-label">Fast Food</p>
+                    <p class="price">&#8377;40</p>
+                    <button class="add-btn" onclick="addToCart('Paneer Patty', 40)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Beverages" data-name="sweet lassi">
+                    <div class="emoji">&#129371;</div>
+                    <h3>Sweet Lassi</h3>
+                    <p class="cat-label">Beverages</p>
+                    <p class="price">&#8377;50</p>
+                    <button class="add-btn" onclick="addToCart('Sweet Lassi', 50)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Beverages" data-name="cold coffee">
+                    <div class="emoji">&#129380;</div>
+                    <h3>Cold Coffee</h3>
+                    <p class="cat-label">Beverages</p>
+                    <p class="price">&#8377;70</p>
+                    <button class="add-btn" onclick="addToCart('Cold Coffee', 70)">Add to Cart</button>
+                </article>
+
+                <article class="food-card" data-category="Beverages" data-name="kulhad chai">
+                    <div class="emoji">&#9749;</div>
+                    <h3>Kulhad Chai</h3>
+                    <p class="cat-label">Beverages</p>
+                    <p class="price">&#8377;20</p>
+                    <button class="add-btn" onclick="addToCart('Kulhad Chai', 20)">Add to Cart</button>
+                </article>
+            </div>
+        </section>
+
+        <section id="cart" class="cart-section">
+            <h2>Your Order Cart</h2>
+            <div id="cart-items">
+                <p>Your cart is empty.</p>
+            </div>
+
+            <div class="coupon-box">
+                <input type="text" id="coupon-input" placeholder="Coupon code (Try: KRMU10)">
+                <button onclick="applyCoupon()">Apply</button>
+            </div>
+            <p id="coupon-msg"></p>
+
+            <div class="payment-box">
+                <label><strong>Payment Mode:</strong></label>
+                <select id="payment-mode">
+                    <option value="UPI (GPay / PhonePe / Paytm)">UPI (GPay / PhonePe / Paytm)</option>
+                    <option value="Cash at Counter">Cash at Counter</option>
+                </select>
+            </div>
+
+            <div class="cart-footer">
+                <h3>Final Bill: &#8377;<span id="total-price">0</span></h3>
+                <button class="order-btn" onclick="placeOrder()">Pay &amp; Place Order</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 QuickBite | Built by Keshav Sharma (CSE102 Capstone Project)</p>
+    </footer>
+
+    <script>
+        let selectedCategory = "All";
+        let cart = [];
+        let discountApplied = false;
+
+        // Category button click
+        function setCategory(cat) {
+            selectedCategory = cat;
+            filterMenu();
+        }
+
+        // Search and Category Filter
+        function filterMenu() {
+            let searchText = document.getElementById("search-box").value.toLowerCase().trim();
+            let cards = document.querySelectorAll(".food-card");
+
+            for (let i = 0; i < cards.length; i++) {
+                let cardCat = cards[i].getAttribute("data-category");
+                let cardName = cards[i].getAttribute("data-name");
+
+                let matchCat = (selectedCategory === "All" || cardCat === selectedCategory);
+                let matchSearch = cardName.includes(searchText);
+
+                if (matchCat && matchSearch) {
+                    cards[i].style.display = "block";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+
+        // Add item to cart
+        function addToCart(name, price) {
+            for (let i = 0; i < cart.length; i++) {
+                if (cart[i].name === name) {
+                    cart[i].qty++;
+                    updateCart();
+                    return;
+                }
+            }
+            cart.push({ name: name, price: price, qty: 1 });
+            updateCart();
+        }
+
+        // Increase or decrease quantity
+        function changeQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCart();
+        }
+
+        // Remove item
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        // Update cart UI and total bill
+        function updateCart() {
+            let cartDiv = document.getElementById("cart-items");
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartDiv.innerHTML = "<p>Your cart is empty.</p>";
+                document.getElementById("total-price").innerText = "0";
+                document.getElementById("cart-count").innerText = "0";
+                return;
+            }
+
+            cartDiv.innerHTML = "";
+            for (let i = 0; i < cart.length; i++) {
+                let itemTotal = cart[i].price * cart[i].qty;
+                total += itemTotal;
+                count += cart[i].qty;
+
+                cartDiv.innerHTML +=
+                    '<div class="cart-row">' +
+                        '<span><strong>' + cart[i].name + '</strong> (&#8377;' + cart[i].price + ' x ' + cart[i].qty + ' = &#8377;' + itemTotal + ')</span>' +
+                        '<div>' +
+                            '<button class="qty-btn" onclick="changeQty(' + i + ', -1)">-</button>' +
+                            '<span>' + cart[i].qty + '</span>' +
+                            '<button class="qty-btn" onclick="changeQty(' + i + ', 1)">+</button>' +
+                            '<button class="remove-btn" onclick="removeItem(' + i + ')">Remove</button>' +
+                        '</div>' +
+                    '</div>';
+            }
+
+            if (discountApplied === true) {
+                total = total - (total * 0.10);
+            }
+
+            document.getElementById("total-price").innerText = Math.round(total);
+            document.getElementById("cart-count").innerText = count;
+        }
+
+        // Apply KRMU10 coupon
+        function applyCoupon() {
+            let code = document.getElementById("coupon-input").value.toUpperCase().trim();
+            if (code === "KRMU10") {
+                discountApplied = true;
+                document.getElementById("coupon-msg").innerText = "Coupon Applied! 10% Student Discount added.";
+            } else {
+                discountApplied = false;
+                document.getElementById("coupon-msg").innerText = "Invalid coupon. Try KRMU10.";
+            }
+            updateCart();
+        }
+
+        // Place Order
+        function placeOrder() {
+            if (cart.length === 0) {
+                alert("Your cart is empty! Please add items first.");
+            } else {
+                let bill = document.getElementById("total-price").innerText;
+                let mode = document.getElementById("payment-mode").value;
+                alert("Order Placed Successfully!\nPayment Mode: " + mode + "\nFinal Bill: Rs. " + bill);
+                cart = [];
+                discountApplied = false;
+                document.getElementById("coupon-input").value = "";
+                document.getElementById("coupon-msg").innerText = "";
+                updateCart();
+            }
+        }
+    </script>
+</body>
+</html>
